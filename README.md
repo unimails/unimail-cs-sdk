@@ -1,7 +1,5 @@
 # unimail-cs-sdk
 
-> The current SDK version is v2. If you need to use the previous v1 version, please switch to the v1 branch.
-
 This is a c# SDK for Unimail. Quickly integrate into your project
 
 [中文文档](README_zh.md)
@@ -22,7 +20,7 @@ This is a c# SDK for Unimail. Quickly integrate into your project
 - install
 
 ```shell
-<PackageReference Include="UnimailCsSdk" Version="1.1.0" />
+<PackageReference Include="UnimailCsSdk" Version="1.2.0" />
 ```
 
 - init a unimail client
@@ -58,7 +56,8 @@ internal class Program
 ```cs
     var req = new UnimailReq {
         // Route = "",
-        // From = "Notice",
+        // From = "发件邮箱",
+        // Nickname = "昵称",
         Receivers = new List<string> { "email1", "email2" },
         // Cc = "",
         // Bcc = "",

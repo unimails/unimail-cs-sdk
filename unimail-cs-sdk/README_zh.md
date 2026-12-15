@@ -1,7 +1,5 @@
 # unimail-cs-sdk
 
-> 当前sdk的版本是v2, 如果你需要用以前的v1版本, 请切换v1分支
-
 unimail 的 cs 语言 sdk, 快速集成到你的项目
 
 [english docs](README.md)
@@ -22,7 +20,7 @@ unimail 的 cs 语言 sdk, 快速集成到你的项目
 - 安装
 
 ```shell
-<PackageReference Include="UnimailCsSdk" Version="1.1.0" />
+<PackageReference Include="UnimailCsSdk" Version="1.2.0" />
 ```
 
 - 初始化客户端
@@ -58,7 +56,8 @@ internal class Program
 ```cs
     var req = new UnimailReq {
         // Route = "",
-        // From = "通知",
+        // From = "发件邮箱",
+        // Nickname = "通知",
         Receivers = new List<string> { "email1", "email2" },
         // Cc = "",
         // Bcc = "",
