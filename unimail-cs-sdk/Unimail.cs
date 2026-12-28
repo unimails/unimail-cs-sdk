@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace UnimailCsSdk {
     public class Variables {
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
         public const long TimeOut = 120;
         public const string Domain = "https://uniapi.allcloud.top/unimail";
     }
@@ -26,6 +26,7 @@ namespace UnimailCsSdk {
         public string TxtContent { get; set; }
         public string HtmlContent { get; set; }
         public List<EmailAttachment> Attachments { get; set; } = new List<EmailAttachment>();
+        public Dictionary<string, string> meta = new Dictionary<string, string>();
 
         public UnimailError AppendAttachment(EmailAttachment emailAttachment) {
             if (emailAttachment == null) {
@@ -217,6 +218,12 @@ namespace UnimailCsSdk {
 
                     if (!string.IsNullOrWhiteSpace(req.HtmlContent)) {
                         formData.Add(new StringContent(req.HtmlContent), "htmlContent");
+                    }
+
+                    if (req.meta.Count > 0) {
+                        foreach (var kv in req.meta) {
+                            formData.Add(new StringContent(kv.Value ?? string.Empty), $"meta[{kv.Key}]");
+                        }
                     }
 
                     if (req.Attachments != null) {

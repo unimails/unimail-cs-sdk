@@ -20,7 +20,7 @@ This is a c# SDK for Unimail. Quickly integrate into your project
 - install
 
 ```shell
-<PackageReference Include="UnimailCsSdk" Version="1.2.0" />
+<PackageReference Include="UnimailCsSdk" Version="1.3.0" />
 ```
 
 - init a unimail client
